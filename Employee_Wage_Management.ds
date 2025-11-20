@@ -1,0 +1,2125 @@
+/*
+ * Author       : zappyworkssoftwaresolutionsi
+ * Generated on : 20-Nov-2025 10:45:05
+ * Version      : 1.0
+ */
+ application "Employee Wage Management"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Daily_Report
+		{
+			displayname = "Daily Report"
+			success message = "Daily Report Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_Id
+			(
+    			type = text
+				displayname = "Employee Id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Name
+			(
+    			type = text
+				displayname = "Employee Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Check_In_Time
+			(
+    			type = datetime
+				displayname = "Check In Time"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Check_Out_Time
+			(
+    			type = datetime
+				displayname = "Check Out Time"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Working_Hours
+			(
+				displayname = "Working Hours"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Employee_Attendance
+		{
+			displayname = "Employee Attendance"
+			success message = "Employee Attendance Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_Id
+			(
+    			type = text
+				displayname = "Employee Id"
+				initial value = "0"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Name
+			(
+    			type = text
+				displayname = "Employee Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Hourly_Wage
+			(
+				displayname = "Hourly Wage"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			overtime_Hours
+			(
+				displayname = " Overtime Hours"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Working_Days
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_salary
+			(
+				displayname = "Total salary"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Check_In_Time
+			(
+    			type = datetime
+				displayname = "Check In Time"
+				timedisplayoptions = "hh:mm"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Check_Out_Time
+			(
+    			type = datetime
+				displayname = "Check Out Time"
+				timedisplayoptions = "hh:mm"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Overtime_Amount
+			(
+				displayname = "Overtime Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Employee_Details
+		{
+			displayname = "Employee Details"
+			success message = "Employee Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_Id
+			(
+    			type = text
+				displayname = "Employee Id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Name
+			(
+    			type = text
+				displayname = "Employee Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_Of_Birth
+			(
+    			type = date
+				displayname = "Date Of Birth"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Phone
+			(
+    			type = phonenumber
+				displayname = " Employee Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Book_Id
+			(
+    			type = text
+				displayname = "Book Id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Date_field
+			(
+    			type = date
+				displayname = "Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Qualification
+			(
+				type = picklist
+				maxchar = 100
+				values = {"B.Tech","B.E","B.Sc","B.A"}
+				others option = true
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Department
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Customer Service","Sales"}
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Roles
+			(
+				type = picklist	
+				values  = Roles.ID
+    			displayformat = [Roles]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Basic_Pay
+			(
+				displayname = "Basic Pay"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Hourly_Wage
+			(
+				displayname = "Hourly Wage"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Roles
+		{
+			success message = "Role Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Roles
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Baisc_Pay
+			(
+				displayname = "Baisc Pay"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Hourly_Wage
+			(
+				displayname = "Hourly Wage"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Roles_ID
+			(
+    			type = text
+				displayname = "Roles ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Salary_form
+		{
+			displayname = "Salary form"
+			success message = "Salary Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_Id
+			(
+    			type = text
+				displayname = "Employee Id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Name
+			(
+    			type = text
+				displayname = "Employee Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Basic_Pay
+			(
+				displayname = "Basic Pay"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Working_Days
+			(
+				displayname = "Working Days"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Working_Days_Salary
+			(
+				displayname = "Working Days Salary"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Overtime_Hours
+			(
+				displayname = "Overtime Hours"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Overtime_Amount
+			(
+				displayname = "Overtime Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Total_Salary
+			(
+				displayname = "Total Salary"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Employee_Details
+		{
+			displayName = "All Employee Details"
+			show all rows from Employee_Details    
+			(
+				Employee_Phone as " Employee Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Employee_Name as "Employee Name"
+				Employee_Id as "Employee Id"
+				Date_field as "Date"
+				Department
+				Basic_Pay as "Basic Pay"
+				Qualification
+				Date_Of_Birth as "Date Of Birth"
+				Age
+				Hourly_Wage as "Hourly Wage"
+				Book_Id as "Book Id"
+				Roles
+			)
+		}
+		default list All_Employee_Attendances
+		{
+			displayName = "All Employee Attendances"
+			show all rows from Employee_Attendance    
+			(
+				Employee_Id as "Employee Id"
+				Employee_Name as "Employee Name"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Hourly_Wage as "Hourly Wage"
+				Date_field as "Date"
+				Total_salary as "Total salary"
+				Check_In_Time as "Check In Time"
+				Check_Out_Time as "Check Out Time"
+				custom action "Check In"
+				(
+	  			workflow = Check_in
+				show action in edit record menu = true
+				column header = "Check In"
+				condition = (Check_In_Time is null)
+				)
+				custom action "Check out"
+				(
+	  			workflow = Check_Out
+				show action in edit record menu = true
+				column header = "Check out"
+				condition = (Check_In_Time is not null && Check_Out_Time is null)
+				)
+				Working_Days
+				Role
+				Department
+				overtime_Hours as " Overtime Hours"
+				Overtime_Amount as "Overtime Amount"
+				custom action "Pay salary"
+				(
+	  			workflow = Pay_salary
+				show action in edit record menu = true
+				column header = "Pay salary"
+				condition = (Working_Days > 0 && Check_Out_Time is not null && Total_salary > 0)
+				)
+			)
+			group by
+			(
+				Department ascending
+			)
+		}
+		default list All_Daily_Reports
+		{
+			displayName = "All Daily Reports"
+			show all rows from Daily_Report    
+			(
+				Employee_Id as "Employee Id"
+				Employee_Name as "Employee Name"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Check_In_Time as "Check In Time"
+				Check_Out_Time as "Check Out Time"
+				Role
+				Department
+				Working_Hours as "Working Hours"
+				Date_field as "Date"
+			)
+			group by
+			(
+				Date_field ascending
+			)
+		}
+		default list All_Salaries
+		{
+			displayName = "All Salaries"
+			show all rows from Salary_form    
+			(
+				Employee_Id as "Employee Id"
+				Employee_Name as "Employee Name"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Role
+				Department
+				Basic_Pay as "Basic Pay"
+				Working_Days as "Working Days"
+				Date_field as "Date"
+				Overtime_Hours as "Overtime Hours"
+				Overtime_Amount as "Overtime Amount"
+				Total_Salary as "Total Salary"
+				Working_Days_Salary as "Working Days Salary"
+			)
+			group by
+			(
+				Employee_Id ascending
+			)
+		}
+		default list All_Roles
+		{
+			displayName = "All Roles"
+			show all rows from Roles    
+			(
+				Roles
+				Baisc_Pay as "Baisc Pay"
+				Hourly_Wage as "Hourly Wage"
+				Roles_ID as "Roles ID"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			hide_and_disabled_fields as "hide and disabled fields"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Date_field,Basic_Pay,Age,Employee_Id,Book_Id;
+					}
+					actions 
+					{
+						hide Book_Id;
+					}
+				}
+
+			}
+			create_employee_id as "create employee id"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											EMPCOUNT = Employee_Details[ID != null].count() + 1;
+										numText = EMPCOUNT.toText().leftpad(4);
+										numText = numText.replaceAll(" ","0");
+										input.Employee_Id = "EMPID-" + numText;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											input.Email = "@gmail.com";
+						)
+					}
+				}
+
+			}
+			name_validation as "name validation"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add or edit
+
+				on user input of Employee_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											name = input.Employee_Name;
+										namePattern = "^[a-zA-Z ]+$";
+										if(!Employee_Name.matches(namePattern) && !Employee_Name.isEmpty())
+										{
+											alert "Invalid Name! Only letters and spaces are allowed.";
+											input.Employee_Name = null;
+										}
+						)
+					}
+				}
+
+			}
+			set_alert_date_of_birth as "set alert date of birth"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add or edit
+
+				on user input of Date_Of_Birth
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Date_Of_Birth != null)
+										{
+											if(input.Date_Of_Birth > zoho.currentdate)
+											{
+												alert "Future date will not be allowed.";
+												input.Date_Of_Birth = null;
+											}
+											else
+											{
+												input.Age = input.Date_Of_Birth.yearsBetween(zoho.currentdate);
+												if(input.Age < 18 || input.Age > 60)
+												{
+													alert "Individuals below 18 or above 60 years are not permitted to work.";
+													input.Age = null;
+													input.Date_Of_Birth = null;
+												}
+											}
+										}
+						)
+					}
+				}
+
+			}
+			phone_validation as "phone validation"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add or edit
+
+				on user input of Employee_Phone
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(!input.Employee_Phone.isEmpty())
+										{
+											if(!input.Employee_Phone.matches("[+]91[6-9][0-9]{9}"))
+											{
+												alert "Please Enter Valid Phone Number";
+												input.Employee_Phone = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			email_validation as "email validation"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add or edit
+
+				on user input of Email
+				{
+				}
+
+			}
+			page_reload as "page reload"
+			{
+				type =  form
+				form = Salary_form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = Employee_Attendance[Employee_Id == input.Employee_Id];
+										var.Working_Days=0;
+										var.Total_salary=0;
+										var.overtime_Hours=0;
+										var.Overtime_Amount=0;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											orgID = 60046207342;
+										var = Employee_Details[Employee_Id == input.Employee_Id];
+										r = Roles[Roles == input.Role];
+										if(input.Role != null)
+										{
+											billitem = Map();
+											billitem.put("item_id",r.Roles_ID);
+											billitem.put("name",r.Roles);
+											billitem.put("quantity",1);
+											billitem.put("rate",input.Total_Salary);
+										}
+										// Create list for line items
+										lineitems = List();
+										lineitems.add(billitem);
+										billmap = Map();
+										billmap.put("vendor_id",var.Book_Id);
+										billmap.put("date",zoho.currentdate.toString("yyyy-MM-dd"));
+										billmap.put("line_items",lineitems);
+										billmap.put("notes","Payment will be processed after inspection and approval.");
+										billmap.put("bill_number",input.Employee_Id + "-" + zoho.currenttime.toString("HHmmss"));
+										bill_response = invokeurl
+										[
+											url :"https://www.zohoapis.in/books/v3/bills?organization_id=" + orgID
+											type :POST
+											parameters:billmap.toString()
+											headers:{"Content-Type":"application/json"}
+											connection:"zoho_books_connection1"
+										];
+										info bill_response;
+						)
+						custom deluge script
+						(
+											openUrl("#Script:page.reload","same window");
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields1 as "hide and disabled fields"
+			{
+				type =  form
+				form = Salary_form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Basic_Pay,Department,Date_field,Employee_Id,Employee_Name,Overtime_Hours,Overtime_Amount,Phone_Number,Total_Salary,Role,Working_Days,Working_Days_Salary;
+					}
+				}
+
+			}
+			insert_records1 as "insert records"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = insert into Employee_Attendance
+										[
+											Added_User=zoho.loginuser
+											Employee_Name=input.Employee_Name
+											Employee_Id=input.Employee_Id
+											Phone_Number=input.Employee_Phone
+											Hourly_Wage=input.Hourly_Wage
+											Department=input.Department
+											Role=input.Roles.Roles
+										];
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											emp = Map();
+										emp.put("contact_name",input.Employee_Name);
+										emp.put("company_name","Zappworks");
+										emp.put("contact_type","vendor");
+										lst = List();
+										empdet = Map();
+										empdet.put("email",input.Email);
+										empdet.put("phone",input.Employee_Phone);
+										empdet.put("mobile",input.Employee_Phone);
+										lst.add(empdet);
+										emp.put("contact_persons",lst);
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/books/v3/contacts?organization_id=60046207342"
+											type :POST
+											parameters:emp.toString()
+											connection:"zoho_books_connection1"
+										];
+										// info response;
+										input.Book_Id = response.get("contact").get("contact_id");
+						)
+					}
+				}
+
+			}
+			zoho_workdrive as "zoho workdrive"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var2 = invokeurl
+										[
+											url :"https://creatorapp.zoho.in/zappyworkssoftwaresolutionsi/employee-wage-management/record-pdf/All_Employee_Details/" + input.ID + "/EmployeeDetails"
+											type :GET
+										];
+										variable = zoho.workdrive.createFolder(input.Employee_Id,"zlzgr6613eff28dca49e8b831c09cfc146e12","zoho_oauth_connection1");
+										id = variable.get("data").get("id");
+										var = zoho.workdrive.uploadFile(var2,id,"details",false,"zoho_oauth_connection1");
+						)
+					}
+				}
+
+			}
+			calaculate_hourlywage as "calaculate hourlywage"
+			{
+				type =  form
+				form = Roles
+				record event = on add
+
+				on user input of Baisc_Pay
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Baisc_Pay != null)
+										{
+											if(input.Baisc_Pay > 0)
+											{
+												input.Hourly_Wage = (input.Baisc_Pay / 24).ceil();
+											}
+											else
+											{
+												alert "please enter a positive value";
+											}
+										}
+										else
+										{
+											input.Hourly_Wage = 0;
+										}
+						)
+					}
+				}
+
+			}
+			insert_items_into_zoho_bi as "insert items into zoho bills"
+			{
+				type =  form
+				form = Roles
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											itemmap = Map();
+										itemmap.put("name",input.Roles);
+										itemmap.put("rate",input.Baisc_Pay);
+										itemmap.put("item_type","sales_and_purchases");
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/books/v3/items?organization_id=60046207342"
+											type :POST
+											parameters:itemmap.tostring()
+											connection:"zoho_books_connection1"
+										];
+										info response;
+										itemid = response.get("item").get("item_id").toLong();
+										input.Roles_ID = itemid;
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields2 as "hide and disabled fields"
+			{
+				type =  form
+				form = Roles
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Roles_ID;
+					}
+					actions 
+					{
+						disable Hourly_Wage;
+					}
+				}
+
+			}
+			set_salary as "set salary"
+			{
+				type =  form
+				form = Employee_Details
+				record event = on add or edit
+
+				on user input of Roles
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Roles != null)
+										{
+											var = Roles[Roles == input.Roles.Roles];
+											input.Basic_Pay = var.Baisc_Pay;
+											input.Hourly_Wage = var.Hourly_Wage;
+										}
+										else
+										{
+											input.Basic_Pay = 0;
+											input.Hourly_Wage = 0;
+										}
+						)
+					}
+				}
+
+			}
+			zoho_bills as "zoho bills"
+			{
+				type =  form
+				form = Salary_form
+				record event = on add or edit
+					status = inactive
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											orgID = 60046207342;
+										var = Employee_Details[Employee_Id == input.Employee_Id];
+										r = Roles[Roles == input.Role];
+										if(input.Role != null)
+										{
+											billitem = Map();
+											billitem.put("item_id",r.Roles_ID);
+											billitem.put("name",r.Roles);
+											billitem.put("quantity",input.Working_Days);
+											billitem.put("rate",r.Hourly_Wage);
+										}
+										// Create list for line items
+										lineitems = List();
+										lineitems.add(billitem);
+										billmap = Map();
+										billmap.put("vendor_id",var.Book_Id);
+										billmap.put("date",zoho.currentdate.toString("yyyy-MM-dd"));
+										billmap.put("line_items",lineitems);
+										billmap.put("notes","Payment will be processed after inspection and approval.");
+										billmap.put("bill_number",input.Employee_Id + "-" + zoho.currenttime.toString("HHmmss"));
+										bill_response = invokeurl
+										[
+											url :"https://www.zohoapis.in/books/v3/bills?organization_id=" + orgID
+											type :POST
+											parameters:billmap.toString()
+											headers:{"Content-Type":"application/json"}
+											connection:"zoho_books_connection1"
+										];
+										info bill_response;
+						)
+					}
+				}
+
+			}
+		}
+
+		schedule
+		{
+			set_check_in_time as "set check in time"
+			{
+				type =  schedule
+				start = "2025-11-17 08:00:00"
+				frequency = daily
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						var = Employee_Attendance[Employee_Id != null];
+										for each  i in var
+										{
+											i.Check_Out_Time=null;
+											i.Check_In_Time=null;
+											i.Date_field=zoho.currentdate;
+										}
+					)
+					}
+				}
+			}
+		}
+
+
+
+
+		functions
+		{
+			Check_in as "Check in"
+			{
+				type =  functions
+				form = Employee_Attendance
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						input.Check_In_Time = zoho.currenttime;
+					)
+					}
+				}
+			}
+			Check_Out as "Check Out"
+			{
+				type =  functions
+				form = Employee_Attendance
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						emp = Employee_Attendance[Employee_Id == input.Employee_Id && Check_In_Time != null && Check_Out_Time == null];
+										if(emp != null)
+										{
+											emp.Check_Out_Time=zoho.currenttime;
+											checkInTime = emp.Check_In_Time;
+											checkOutTime = emp.Check_Out_Time;
+											totalHours = checkInTime.hoursBetween(checkOutTime);
+											dayCredit = 0;
+											if(totalHours <= 3 && totalHours > 1)
+											{
+												dayCredit = 0.15;
+											}
+											else if(totalHours > 3 && totalHours <= 6)
+											{
+												dayCredit = 0.50;
+											}
+											else if(totalHours > 6 && totalHours <= 8)
+											{
+												dayCredit = 0.75;
+											}
+											else if(totalHours >= 8)
+											{
+												dayCredit = 1.0;
+											}
+											overtimeHours = 0;
+											if(totalHours > 8)
+											{
+												overtimeHours = totalHours - 8;
+											}
+											emp.overtime_Hours=overtimeHours;
+											overtimeRate = 200;
+											overtimeAmount = overtimeHours * overtimeRate;
+											emp.Overtime_Amount=overtimeAmount;
+											if(emp.Working_Days != null)
+											{
+												emp.Working_Days=emp.Working_Days + dayCredit;
+											}
+											else
+											{
+												emp.Working_Days=dayCredit;
+											}
+											emp.Total_salary=emp.Working_Days * emp.Hourly_Wage + overtimeAmount;
+											insert into Daily_Report
+											[
+												Added_User=zoho.loginuser
+												Employee_Name=input.Employee_Name
+												Employee_Id=input.Employee_Id
+												Phone_Number=input.Phone_Number
+												Check_In_Time=input.Check_In_Time
+												Check_Out_Time=zoho.currenttime
+												Working_Hours=totalHours
+												Role=input.Role
+												Department=input.Department
+												Date_field=input.Date_field
+											]
+										}
+					)
+					}
+				}
+			}
+			Pay_salary as "Pay salary"
+			{
+				type =  functions
+				form = Employee_Attendance
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						emp = Employee_Details[Employee_Id == input.Employee_Id];
+										amount = input.Working_Days * input.Hourly_Wage;
+										openUrl("#Form:Salary_form?Employee_Id=" + input.Employee_Id + "&Employee_Name=" + input.Employee_Name + "&Date_field=" + zoho.currentdate + "&Department=" + input.Department + "&Overtime_Amount=" + input.Overtime_Amount + "&Overtime_Hours=" + input.overtime_Hours + "&Phone_Number=" + input.Phone_Number + "&Role=" + input.Role + "&Total_Salary=" + input.Total_salary + "&Working_Days=" + input.Working_Days + "&Basic_Pay=" + emp.Basic_Pay + "&Working_Days_Salary=" + amount,"popup window");
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		zoho_oauth_connection1
+		(
+			displayname = "Zoho OAuth Connection1"
+			connector = zoho_oauth
+			permissions = {"WorkDrive.files.CREATE","ZohoBooks.contacts.CREATE","ZohoBooks.contacts.DELETE","ZohoBooks.contacts.READ","ZohoBooks.contacts.UPDATE","ZohoBooks.invoices.CREATE","ZohoBooks.invoices.DELETE","ZohoBooks.invoices.READ","ZohoBooks.invoices.UPDATE","ZohoInventory.items.CREATE","ZohoMeeting.meeting.CREATE"}
+		)
+		zoho_books_connection1
+		(
+			displayname = "Zoho Books Connection1"
+			connector = zohobooks
+			permissions = {"all_operations","create_account","create_bill","create_credit_note","create_customer","create_customer_payment","create_custom_module_record","create_expense","create_invoice","create_item","create_journal","create_location","create_purchase_order","create_quote","create_recurring_bill","create_recurring_expense","create_retainer_invoice","create_sales_order","create_vendor","create_vendor_credit","create_vendor_payment","get_account","get_all_accounts","get_all_bills","get_all_credit_notes","get_all_currencies","get_all_customers","get_all_customer_payments","get_all_custom_modules","get_all_custom_module_records","get_all_expenses","get_all_invoices","get_all_items","get_all_journals","get_all_locations","get_all_organizations","get_all_projects","get_all_purchase_accounts","get_all_purchase_orders","get_all_quotes","get_all_recurring_bills","get_all_recurring_expenses","get_all_retainer_invoices","get_all_sales_accounts","get_all_sales_orders","get_all_states","get_all_stock_accounts","get_all_taxes","get_all_tax_authorities","get_all_tds_taxes","get_all_vendors","get_all_vendor_credits","get_all_vendor_payments","get_bill","get_credit_note","get_customer","get_customer_payment","get_custom_module_record","get_expense","get_invoice","get_item","get_journal","get_purchase_order","get_quote","get_recurring_bill","get_recurring_expense","get_retainer_invoice","get_sales_order","get_vendor","get_vendor_credit","get_vendor_payment","search_bills","search_customers","search_customer_payments","search_expenses","search_invoices","search_items","search_journals","search_purchase_orders","search_quotes","search_recurring_bills","search_recurring_expenses","search_sales_orders","search_vendors","search_vendor_credits","search_vendor_payments","sync_customers","sync_invoices","sync_items","sync_purchase_orders","sync_quotes","sync_sales_orders","sync_vendors","update_account","update_bill","update_credit_note","update_customer","update_customer_payment","update_custom_module_record","update_expense","update_invoice","update_item","update_journal","update_location","update_purchase_order","update_quote","update_recurring_bill","update_recurring_expense","update_retainer_invoice","update_sales_order","update_vendor","update_vendor_credit","update_vendor_payment"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Daily_Report
+			{
+				label placement = left
+			}
+			form Employee_Attendance
+			{
+				label placement = left
+			}
+			form Employee_Details
+			{
+				label placement = left
+			}
+			form Roles
+			{
+				label placement = left
+			}
+			form Salary_form
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Employee_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_Id as "Employee Id"
+								Employee_Name as "Employee Name"
+								Employee_Phone as " Employee Phone"
+								Email
+								Department
+								Date_field as "Date"
+								Roles
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_Phone as " Employee Phone"
+								Email
+								Employee_Name as "Employee Name"
+								Employee_Id as "Employee Id"
+								Date_field as "Date"
+								Department
+								Basic_Pay as "Basic Pay"
+								Qualification
+								Date_Of_Birth as "Date Of Birth"
+								Age
+								Hourly_Wage as "Hourly Wage"
+								Book_Id as "Book Id"
+								Roles
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Employee_Attendances
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_Id as "Employee Id"
+								Employee_Name as "Employee Name"
+								Phone_Number as "Phone"
+								Hourly_Wage as "Hourly Wage"
+								Date_field as "Date"
+								Working_Days
+								Total_salary as "Total salary"
+								Check_In_Time as "Check In Time"
+								Check_Out_Time as "Check Out Time"
+								"Check In"
+								"Check out"
+								"Pay salary"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_Id as "Employee Id"
+								Employee_Name as "Employee Name"
+								Phone_Number as "Phone"
+								Hourly_Wage as "Hourly Wage"
+								Date_field as "Date"
+								Total_salary as "Total salary"
+								Check_In_Time as "Check In Time"
+								Check_Out_Time as "Check Out Time"
+								Working_Days
+								Role
+								Department
+								overtime_Hours as " Overtime Hours"
+								Overtime_Amount as "Overtime Amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Daily_Reports
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_Id as "Employee Id"
+								Employee_Name as "Employee Name"
+								Phone_Number as "Phone"
+								Check_In_Time as "Check In Time"
+								Check_Out_Time as "Check Out Time"
+								Role
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_Id as "Employee Id"
+								Employee_Name as "Employee Name"
+								Phone_Number as "Phone"
+								Check_In_Time as "Check In Time"
+								Check_Out_Time as "Check Out Time"
+								Role
+								Department
+								Working_Hours as "Working Hours"
+								Date_field as "Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Salaries
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_Id as "Employee Id"
+								Employee_Name as "Employee Name"
+								Phone_Number as "Phone"
+								Role
+								Department
+								Basic_Pay as "Basic Pay"
+								Working_Days as "Working Days"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_Id as "Employee Id"
+								Employee_Name as "Employee Name"
+								Phone_Number as "Phone"
+								Role
+								Department
+								Basic_Pay as "Basic Pay"
+								Working_Days as "Working Days"
+								Date_field as "Date"
+								Overtime_Hours as "Overtime Hours"
+								Overtime_Amount as "Overtime Amount"
+								Total_Salary as "Total Salary"
+								Working_Days_Salary as "Working Days Salary"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Roles
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Roles
+								Baisc_Pay as "Baisc Pay"
+								Hourly_Wage as "Hourly Wage"
+								Roles_ID as "Roles ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Roles
+								Baisc_Pay as "Baisc Pay"
+								Hourly_Wage as "Hourly Wage"
+								Roles_ID as "Roles ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = pending
+					displayname = "Pending Tasks"
+					icon = "ui-2-hourglass"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = completed
+					displayname = "Completed Tasks"
+					icon = "design-todo"
+				}
+				form  Employee_Attendance
+				{
+					icon = "business-business-contact-89"
+				}
+				form  Daily_Report
+				{
+					icon = "business-progress"
+				}
+				form  Salary_form
+				{
+					icon = "design-2-form"
+				}
+				form  Roles
+				{
+					icon = "media-1-play-69"
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Employee_Details
+				{
+					displayname = "Employee Details"
+					icon = "users-2-contacts-44"
+					form  Employee_Details
+					{
+						icon = "users-2-contacts-44"
+					}
+					report All_Employee_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Employee_Attendances
+				{
+					displayname = "Employee Attendances"
+					icon = "business-business-contact-89"
+					report All_Employee_Attendances
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Daily_Reports
+				{
+					displayname = "Daily Reports"
+					icon = "business-progress"
+					report All_Daily_Reports
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Salaries
+				{
+					displayname = "Salaries"
+					icon = "business-payment"
+					report All_Salaries
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Roles
+				{
+					displayname = "Roles"
+					icon = "media-1-play-69"
+					report All_Roles
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 6
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Daily_Report
+			{
+				label placement = auto
+			}
+			form Employee_Attendance
+			{
+				label placement = auto
+			}
+			form Employee_Details
+			{
+				label placement = auto
+			}
+			form Roles
+			{
+				label placement = auto
+			}
+			form Salary_form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Daily_Report
+			{
+				label placement = auto
+			}
+			form Employee_Attendance
+			{
+				label placement = auto
+			}
+			form Employee_Details
+			{
+				label placement = auto
+			}
+			form Roles
+			{
+				label placement = auto
+			}
+			form Salary_form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
